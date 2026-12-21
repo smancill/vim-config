@@ -4,7 +4,7 @@
 "
 " SPDX-License-Identifier: MIT-0
 
-" Prerequisites                             {{{2
+" Prerequisites                             {{{1
 let g:vim_config_programs = {
   \ 'has_clangd': executable('clangd'),
   \ 'has_fd': executable('fd'),
@@ -14,7 +14,7 @@ let g:vim_config_programs = {
 
 let g:vim_config_options.use_ale = !g:vim_config_options.use_coc
 
-" vim-addon-local-vimrc                     {{{2
+" vim-addon-local-vimrc                     {{{1
 Plug 'https://github.com/MarcWeber/vim-addon-local-vimrc'
 " {{{
 let g:local_vimrc = {
@@ -24,7 +24,7 @@ let g:local_vimrc = {
   \ }
 " }}}
 
-" Buffergator                               {{{2
+" Buffergator                               {{{1
 Plug 'https://github.com/jeetsukumaran/vim-buffergator'
 " {{{
 nnoremap <silent>   <C-J>           :<C-U>BuffergatorOpen<CR>
@@ -44,7 +44,7 @@ let g:buffergator_split_size = 12
 let g:buffergator_sort_regime = 'mru'
 " }}}
 
-" ctrlp                                     {{{2
+" ctrlp                                     {{{1
 Plug 'https://github.com/ctrlpvim/ctrlp.vim'
 " {{{
 nnoremap <silent>   <C-Space>       :<C-U>CtrlPBuffer<CR>
@@ -71,14 +71,14 @@ let g:ctrlp_buftag_types = {
   \ }
 " }}}
 
-" netrw                                     {{{2
+" netrw                                     {{{1
 " {{{
 let g:netrw_altfile = 1
 let g:netrw_dirhistmax = 0
 let g:netrw_home = $XDG_STATE_HOME . '/vim'
 " }}}
 
-" NERDTree                                  {{{2
+" NERDTree                                  {{{1
 Plug 'https://github.com/scrooloose/nerdtree', {'on': ['NERDTree', 'NERDTreeToggle', 'NERDTreeFind']}
 " {{{
 nnoremap <silent>   <F3>            :<C-U>NERDTreeToggle<CR>
@@ -95,13 +95,13 @@ let g:NERDTreeIgnore = [
 let g:NERDTreeBookmarksFile = $XDG_DATA_HOME . '/vim/NERDTreeBookmarks'
 " }}}
 
-" Dirvish                                   {{{2
+" Dirvish                                   {{{1
 Plug 'https://github.com/justinmk/vim-dirvish'
 " {{{
 let g:dirvish_mode = ':sort | :sort /^.*[/]/'
 " }}}
 
-" Ack                                       {{{2
+" Ack                                       {{{1
 Plug 'https://github.com/mileszs/ack.vim'
 " {{{
 if g:vim_config_programs.has_rg
@@ -116,7 +116,7 @@ if g:vim_config_programs.has_rg
 endif
 " }}}
 
-" Airline                                   {{{2
+" Airline                                   {{{1
 Plug 'https://github.com/vim-airline/vim-airline'
 Plug 'https://github.com/vim-airline/vim-airline-themes'
 " {{{
@@ -151,16 +151,16 @@ augroup airline_custom
 augroup END
 " }}}
 
-" Surround                                  {{{2
+" Surround                                  {{{1
 Plug 'https://github.com/tpope/vim-surround'
 
-" Repeat                                    {{{2
+" Repeat                                    {{{1
 Plug 'https://github.com/tpope/vim-repeat'
 
-" Unimpaired (lite)                         {{{2
+" Unimpaired (lite)                         {{{1
 Plug 'https://github.com/smancill/vim-unimpaired-lite'
 
-" SuperTab                                  {{{2
+" SuperTab                                  {{{1
 if !g:vim_config_options.use_coc
 Plug 'https://github.com/ervandew/supertab'
 " {{{
@@ -176,7 +176,7 @@ imap     <silent>   <C-S-Space>     <Plug>(complete_backward)
 " }}}
 endif
 
-" UltiSnips                                 {{{2
+" UltiSnips                                 {{{1
 if has('python3')
 Plug 'https://github.com/SirVer/ultisnips'
 Plug 'https://github.com/honza/vim-snippets'
@@ -196,7 +196,7 @@ vmap     <silent>   <C-Space>       <Plug>(complete_forward)
 " }}}
 endif
 
-" Fugitive                                  {{{2
+" Fugitive                                  {{{1
 Plug 'https://github.com/tpope/vim-fugitive'
 Plug 'https://github.com/tpope/vim-rhubarb'
 Plug 'https://github.com/shumphrey/fugitive-gitlab.vim'
@@ -211,7 +211,7 @@ nnoremap <silent>   <Leader>gb      :<C-U>terminal ++close tig blame +<C-R>=line
 nnoremap <silent>   <Leader>go      :<C-U>GBrowse<CR>
 " }}}
 
-" ALE                                       {{{2
+" ALE                                       {{{1
 if g:vim_config_options.use_ale
 Plug 'https://github.com/dense-analysis/ale'
 " {{{
@@ -261,7 +261,7 @@ endfunction
 " }}}
 endif
 
-" CoC                                       {{{2
+" CoC                                       {{{1
 if g:vim_config_options.use_coc
 Plug 'https://github.com/neoclide/coc.nvim', {'branch': 'release'}
 " {{{
@@ -368,7 +368,7 @@ augroup END
 " }}}
 endif
 
-" mundo                                     {{{2
+" mundo                                     {{{1
 Plug 'https://github.com/simnalamburt/vim-mundo', {'on': ['MundoShow', 'MundoToggle']}
 " {{{
 nnoremap <silent>   <F5>            :<C-U>silent MundoToggle<CR>
@@ -376,13 +376,13 @@ let g:mundo_preview_bottom = 1
 let g:mundo_verbose_graph = 0
 " }}}
 
-" Commentary                                {{{2
+" Commentary                                {{{1
 Plug 'https://github.com/tpope/vim-commentary'
 
-" matchit                                   {{{2
+" matchit                                   {{{1
 packadd! matchit
 
-" Tagbar                                    {{{2
+" Tagbar                                    {{{1
 Plug 'https://github.com/majutsushi/tagbar', {'on': ['TagbarOpen', 'TagbarToggle']}
 " {{{
 nnoremap <silent>   <F8>            :<C-U>TagbarToggle<CR>
@@ -391,7 +391,7 @@ let g:tagbar_compact = 1
 let g:tagbar_singleclick = 1
 " }}}
 
-" Gutentangs                                {{{2
+" Gutentangs                                {{{1
 if g:vim_config_programs.has_ctags
 Plug 'https://github.com/ludovicchabant/vim-gutentags'
 " {{{
@@ -404,20 +404,20 @@ let g:gutentags_file_list_command = {
 " }}}
 endif
 
-" Sideways                                  {{{2
+" Sideways                                  {{{1
 Plug 'https://github.com/AndrewRadev/sideways.vim', {'on': ['SidewaysLeft', 'SidewaysRight']}
 " {{{
 nnoremap <silent>   <Leader><       :<C-U>SidewaysLeft<CR>
 nnoremap <silent>   <Leader>>       :<C-U>SidewaysRight<CR>
 " }}}
 
-" EditorConfig                              {{{2
+" EditorConfig                              {{{1
 Plug 'https://github.com/editorconfig/editorconfig-vim'
 " {{{
 let g:EditorConfig_exclude_patterns = ['fugitive://.*', '.git/COMMIT']
 " }}}
 
-" indentpython                              {{{2
+" indentpython                              {{{1
 Plug 'https://github.com/vim-scripts/indentpython.vim'
 
 " python-syntax
@@ -431,10 +431,10 @@ let g:python_highlight_class_vars = 1
 let g:python_highlight_file_headers_as_comments = 1
 " }}}
 
-" darkglass                                 {{{2
+" darkglass                                 {{{1
 Plug 'https://github.com/smancill/darkglass'
 
-" Ledger                                    {{{2
+" Ledger                                    {{{1
 Plug 'https://github.com/ledger/vim-ledger', {'for': 'ledger'}
 " {{{
 let g:ledger_maxwidth = 80
@@ -448,7 +448,7 @@ let g:ledger_qf_register_format = '%(format_date(date))  %-36(payee) %-44(accoun
 let g:ledger_qf_reconcile_format = '%(format_date(date))  %-4(code) %-36(payee) %-44(account) %15(scrub(amount))\n'
 " }}}
 
-" FixCursorHold                             {{{2
+" FixCursorHold                             {{{1
 if has('patch-8.2.2070')
 Plug 'https://github.com/antoinemadec/FixCursorHold.nvim'
 " {{{
@@ -456,12 +456,12 @@ let g:cursorhold_updatetime = 200
 " }}}
 endif
 
-" Distributed                               {{{2
+" Distributed                               {{{1
 let g:loaded_getscriptPlugin = 1
 let g:loaded_logiPat = 1
 let g:loaded_spellfile_plugin = 1
 let g:loaded_2html_plugin = 1
 
-" }}}2
+" }}}1
 
 " vim: foldmethod=marker foldlevel=2
