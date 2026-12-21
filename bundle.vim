@@ -395,7 +395,8 @@ let g:tagbar_singleclick = 1
 if g:vim_config_programs.has_ctags
 Plug 'https://github.com/ludovicchabant/vim-gutentags'
 " {{{
-let g:gutentags_ctags_tagfile = '.tags'
+let g:gutentags_cache_dir = $XDG_CACHE_HOME . '/vim/tags'
+let g:gutentags_ctags_tagfile = 'tags'
 let g:gutentags_file_list_command = {
   \ 'markers': {
   \   '.git': 'git ls-files --cached --others --exclude-standard',
