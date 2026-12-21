@@ -55,16 +55,10 @@ endfunction
 " Default setup
 let g:vim_config_options = {
   \ 'use_colorscheme': 1,
-  \ 'use_coc': 0,
   \ }
 
 " User setup
 call s:source_existing($VIM_CONFIG_HOME . '/private/setup.vim')
-
-" Environment setup
-if !empty($VIM_CONFIG_USE_COC)
-  let g:vim_config_options.use_coc = str2nr($VIM_CONFIG_USE_COC)
-endif
 
 " User-overrides directories
 call extend(g:vim_config_options, {
@@ -300,12 +294,10 @@ nnoremap <silent>   <Leader>bd      :<C-U>b#<Bar>bd#<CR>
 " Make Y consistent with C and D (see :help Y)
 nnoremap Y y$
 
-if !g:vim_config_options.use_coc
 " Omnicompletion popup menu like IDE
 inoremap <expr>     <CR>            pumvisible() ? "\<C-Y>" : "\<CR>"
 inoremap <expr>     <Down>          pumvisible() ? "\<C-N>" : "\<Down>"
 inoremap <expr>     <Up>            pumvisible() ? "\<C-P>" : "\<Up>"
-endif
 
 " Command line history
 cnoremap            <C-P>           <Up>

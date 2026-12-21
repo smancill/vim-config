@@ -12,7 +12,7 @@ let g:vim_config_programs = {
   \ 'has_ctags': executable('ctags'),
   \ }
 
-let g:vim_config_options.use_ale = !g:vim_config_options.use_coc
+let g:vim_config_options.use_ale = v:true
 
 " vim-addon-local-vimrc                     {{{1
 Plug 'https://github.com/MarcWeber/vim-addon-local-vimrc'
@@ -161,7 +161,6 @@ Plug 'https://github.com/tpope/vim-repeat'
 Plug 'https://github.com/smancill/vim-unimpaired-lite'
 
 " SuperTab                                  {{{1
-if !g:vim_config_options.use_coc
 Plug 'https://github.com/ervandew/supertab'
 " {{{
 let g:SuperTabMappingForward = '<Plug>(complete_forward)'
@@ -174,7 +173,6 @@ imap     <silent>   <C-Space>       <Plug>(complete_forward)
 imap     <silent>   <C-S-@>         <Plug>(complete_backward)
 imap     <silent>   <C-S-Space>     <Plug>(complete_backward)
 " }}}
-endif
 
 " UltiSnips                                 {{{1
 if has('python3')
@@ -261,112 +259,6 @@ endfunction
 " }}}
 endif
 
-" CoC                                       {{{1
-if g:vim_config_options.use_coc
-Plug 'https://github.com/neoclide/coc.nvim', {'branch': 'release'}
-" {{{
-" XXX: See after/plugin/coc.vim for CoC configuration
-
-set signcolumn=auto
-if has('8.1.1228')
-  set tagfunc=CocTagFunc
-endif
-
-let g:coc_global_extensions = [
-  \ 'coc-clangd',
-  \ 'coc-git',
-  \ 'coc-java',
-  \ 'coc-json',
-  \ 'coc-pyright',
-  \ 'coc-sh',
-  \ 'coc-sql',
-  \ 'coc-yaml',
-  \ ]
-let g:coc_config_home = $XDG_CONFIG_HOME . '/coc'
-let g:coc_data_home = $XDG_DATA_HOME . '/coc'
-let g:coc_disable_transparent_cursor = 1
-let g:coc_snippet_next = '<Tab>'
-let g:coc_snippet_prev = '<S-Tab>'
-
-let g:airline_extensions += ['coc']
-
-function! s:expand_or_coc()
-  if !coc#pum#visible()
-    call UltiSnips#ExpandSnippet()
-    if g:ulti_expand_res == 0
-      return coc#refresh()
-    endif
-  endif
-  return ""
-endfunction
-
-function! s:coc_select_confirm()
-  if coc#pum#visible()
-    return coc#_select_confirm()
-  elseif pumvisible()
-    return "\<C-Y>"
-  else
-    return "\<CR>"
-  endif
-endfunction
-
-function! s:coc_overwrite_map(action, map)
-  if coc#rpc#ready() && CocAction('getCurrentFunctionSymbol') isnot v:null
-    call CocActionAsync(a:action)
-  else
-    call feedkeys(a:map, 'n')
-  endif
-endfunction
-
-inoremap <silent>   <Plug>(expand_or_coc)   <C-R>=<SID>expand_or_coc()<CR>
-inoremap <silent>   <expr>  <CR>    <SID>coc_select_confirm()
-
-imap     <silent>   <C-@>           <Plug>(expand_or_coc)
-imap     <silent>   <C-Space>       <Plug>(expand_or_coc)
-
-nnoremap <silent>   K               :<C-U>call <SID>coc_overwrite_map('doHover', 'K')<CR>
-nnoremap <silent>   gd              :<C-U>call <SID>coc_overwrite_map('jumpDefinition', 'gd')<CR>
-nnoremap <silent>   gD              :<C-U>call <SID>coc_overwrite_map('jumpDeclaration', 'gD')<CR>
-
-nmap     <silent>   [w              <Plug>(coc-diagnostic-prev)
-nmap     <silent>   ]w              <Plug>(coc-diagnostic-next)
-nnoremap <silent>   <Leader>cq      :<C-U>CocDiagnostics<CR>
-
-nmap     <silent>   <Leader>cd      <Plug>(coc-definition)
-nmap     <silent>   <Leader>cD      <Plug>(coc-declaration)
-nmap     <silent>   <Leader>cT      <Plug>(coc-type-definition)
-nmap     <silent>   <Leader>cI      <Plug>(coc-implementation)
-nmap     <silent>   <Leader>cx      <Plug>(coc-references)
-
-nmap     <silent>   <Leader>ca      <Plug>(coc-codeaction)
-nmap     <silent>   <Leader>cf      <Plug>(coc-fix-current)
-nmap     <silent>   <Leader>cr      <Plug>(coc-rename)
-xmap     <silent>   <Leader>cF      <Plug>(coc-format-selected)
-nmap     <silent>   <Leader>cF      <Plug>(coc-format-selected)
-nnoremap <silent>   <Leader>ch      :<C-U>call CocAction('highlight')<CR>
-
-nnoremap <silent>   <Leader>cC      :<C-U>CocList commands<CR>
-nnoremap <silent>   <Leader>cO      :<C-U>CocList outline<CR>
-nnoremap <silent>   <Leader>cS      :<C-U>CocList --interactive symbols<CR>
-
-if has('patch-8.2.0750') || has('nvim-0.4.0')
-  nnoremap <silent> <nowait> <expr>   <C-F>   coc#float#has_scroll() ? coc#float#scroll(1) : "\<C-F>"
-  nnoremap <silent> <nowait> <expr>   <C-B>   coc#float#has_scroll() ? coc#float#scroll(0) : "\<C-B>"
-  inoremap <silent> <nowait> <expr>   <C-F>   coc#float#has_scroll() ? "\<C-R>=coc#float#scroll(1)\<CR>" : "\<C-F>"
-  inoremap <silent> <nowait> <expr>   <C-B>   coc#float#has_scroll() ? "\<C-R>=coc#float#scroll(0)\<CR>" : "\<C-B>"
-  vnoremap <silent> <nowait> <expr>   <C-F>   coc#float#has_scroll() ? coc#float#scroll(1) : "\<C-F>"
-  vnoremap <silent> <nowait> <expr>   <C-B>   coc#float#has_scroll() ? coc#float#scroll(0) : "\<C-B>"
-endif
-
-command! -nargs=0 Format :call CocActionAsync('format')
-command! -nargs=0 OrgImports :call CocActionAsync('runCommand', 'editor.action.organizeImport')
-
-augroup coc_colors
-  autocmd!
-  autocmd ColorScheme darkglass highlight CocMenuSel ctermbg=240
-augroup END
-" }}}
-endif
 
 " mundo                                     {{{1
 Plug 'https://github.com/simnalamburt/vim-mundo', {'on': ['MundoShow', 'MundoToggle']}
