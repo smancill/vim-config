@@ -224,7 +224,7 @@ let g:ale_linters = {
   \ 'c': [g:vim_config_programs.has_clangd ? 'clangd' : 'cc'],
   \ 'cpp': [g:vim_config_programs.has_clangd ? 'clangd' : 'cc'],
   \ 'java': [],
-  \ 'python': ['mypy', 'pylsp', 'pyright', 'ruff'],
+  \ 'python': ['mypy', 'pylsp', 'pyright', 'ruff', 'ty'],
   \ }
 let g:ale_pattern_options = {}
 let g:ale_c_parse_compile_commands = 1
