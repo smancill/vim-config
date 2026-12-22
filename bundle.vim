@@ -297,7 +297,11 @@ let g:gutentags_file_list_command = {
 endif
 
 " EditorConfig                              {{{1
+if has('patch-9.0.1799')
+packadd! editorconfig
+else
 Plug 'https://github.com/editorconfig/editorconfig-vim'
+endif
 " {{{
 let g:EditorConfig_exclude_patterns = ['fugitive://.*', '.git/COMMIT']
 " }}}
