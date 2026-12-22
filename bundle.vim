@@ -259,7 +259,6 @@ endfunction
 " }}}
 endif
 
-
 " mundo                                     {{{1
 Plug 'https://github.com/simnalamburt/vim-mundo', {'on': ['MundoShow', 'MundoToggle']}
 " {{{
@@ -313,7 +312,7 @@ let g:EditorConfig_exclude_patterns = ['fugitive://.*', '.git/COMMIT']
 " indentpython                              {{{1
 Plug 'https://github.com/vim-scripts/indentpython.vim'
 
-" python-syntax
+" python-syntax                             {{{1
 Plug 'https://github.com/vim-python/python-syntax'
 " {{{
 let g:python_highlight_builtins = 1

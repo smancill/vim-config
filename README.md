@@ -251,7 +251,6 @@ The following plugins are used (check [`bundle.vim`](bundle.vim) for configurati
 
 
 [vim-plug]: https://github.com/junegunn/vim-plug
-[coc.nvim]: https://github.com/neoclide/coc.nvim
 [buffergator]: https://github.com/jeetsukumaran/vim-buffergator
 [ctrlp]: https://github.com/ctrlpvim/ctrlp.vim
 [nerdtree]: https://github.com/scrooloose/nerdtree
