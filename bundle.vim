@@ -309,9 +309,6 @@ Plug 'https://github.com/editorconfig/editorconfig-vim'
 let g:EditorConfig_exclude_patterns = ['fugitive://.*', '.git/COMMIT']
 " }}}
 
-" indentpython                              {{{1
-Plug 'https://github.com/vim-scripts/indentpython.vim'
-
 " python-syntax                             {{{1
 Plug 'https://github.com/vim-python/python-syntax'
 " {{{
