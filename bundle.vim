@@ -309,17 +309,6 @@ Plug 'https://github.com/editorconfig/editorconfig-vim'
 let g:EditorConfig_exclude_patterns = ['fugitive://.*', '.git/COMMIT']
 " }}}
 
-" python-syntax                             {{{1
-Plug 'https://github.com/vim-python/python-syntax'
-" {{{
-let g:python_highlight_builtins = 1
-let g:python_highlight_string_format = 1
-let g:python_highlight_doctests = 1
-let g:python_highlight_func_calls = 1
-let g:python_highlight_class_vars = 1
-let g:python_highlight_file_headers_as_comments = 1
-" }}}
-
 " darkglass                                 {{{1
 Plug 'https://github.com/smancill/darkglass'
 
