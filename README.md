@@ -242,7 +242,6 @@ The following plugins are used (check [`bundle.vim`](bundle.vim) for configurati
 * [Gutentags][gutentags]: automatically manage the tag files.
 * [Tagbar][tagbar]: a class outline viewer, displays tags in a window,
   ordered by scope (toggle with `<F8>`).
-* [sideways.vim][sideways]: move function arguments left and right.
 * [commentary.vim][commentary]: comment stuff out.
 * [unimpaired.vim][unimpaired]: pairs of handy bracket mappings
   (custom slim version)
@@ -265,7 +264,6 @@ The following plugins are used (check [`bundle.vim`](bundle.vim) for configurati
 [mundo]: https://github.com/simnalamburt/vim-mundo
 [gutentags]: https://github.com/ludovicchabant/vim-gutentags
 [tagbar]: https://github.com/majutsushi/tagbar
-[sideways]: https://github.com/AndrewRadev/sideways.vim
 [commentary]: https://github.com/tpope/vim-commentary
 [unimpaired]: https://github.com/smancill/vim-unimpaired-slim
 [surround]: https://github.com/tpope/vim-surround

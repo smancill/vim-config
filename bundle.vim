@@ -296,13 +296,6 @@ let g:gutentags_file_list_command = {
 " }}}
 endif
 
-" Sideways                                  {{{1
-Plug 'https://github.com/AndrewRadev/sideways.vim', {'on': ['SidewaysLeft', 'SidewaysRight']}
-" {{{
-nnoremap <silent>   <Leader><       :<C-U>SidewaysLeft<CR>
-nnoremap <silent>   <Leader>>       :<C-U>SidewaysRight<CR>
-" }}}
-
 " EditorConfig                              {{{1
 Plug 'https://github.com/editorconfig/editorconfig-vim'
 " {{{
